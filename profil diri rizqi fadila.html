@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa - Rizqi Fadila</title>
+    <style>
+
+        :root {
+            --bg: #f6f4ff;
+            --card: #ffffff;
+            --ink: #1e1b2e;
+            --muted: #66617a;
+            --accent: #7c3aed;
+            --accent-soft: #ede9fe;
+            --mint-soft: #dcfce7;
+            --mint-ink: #166534;
+            --peach-soft: #ffedd5;
+            --peach-ink: #9a3412;
+            --border: #e6e1f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, #ede9fe 0%, #f6f4ff 45%, #fdf2f8 100%);
+            color: var(--ink);
+            line-height: 1.65;
+            margin: 0;
+            padding: 28px 16px;
+        }
+
+        .wrapper {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .profile-pic {
+            width: 128px;
+            height: 128px;
+            border-radius: 26px;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 2px 0 6px;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-line {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin: 0;
+        }
+
+        .contact-line a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-line a:hover {
+            text-decoration: underline;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--border);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            background: #f8f7fc;
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px 28px;
+            box-shadow: 0 10px 24px rgba(30, 27, 46, 0.04);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: 1.3rem;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        h3 {
+            margin: 18px 0 8px;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        mark {
+            background: var(--peach-soft);
+            color: var(--peach-ink);
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+
+        ins {
+            background: var(--mint-soft);
+            color: var(--mint-ink);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 12px 0 4px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f5f2ff;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        ul, ol {
+            margin: 8px 0 14px;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .cert-box {
+            background: #faf9ff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin: 10px 0 18px;
+            text-align: center;
+        }
+
+        .cert-box img {
+            width: 360px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding: 16px 8px 8px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 6px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Utama Halaman Profil Mahasiswa -->
+    <div class="wrapper">
+
+        <!-- Header, Foto Diri, Kontak & Navigasi (Ketentuan a, c, e, f) -->
+        <header class="hero-card">
+            <div class="hero-top">
+                <img src="Pas Foto Qiqi.jpg" alt="Foto Profil Rizqi Fadila" class="profile-pic">
+                <div>
+                    <span class="badge">Sistem Informasi &bull; Profil Mahasiswa</span>
+                    <h1>Rizqi Fadila</h1>
+                    <p class="contact-line">
+                        <strong>Kab. Magelang, Jawa Tengah</strong> &bull; +62 813-2934-8697 &bull;
+                        <a href="mailto:rizqifadila2@gmail.com">rizqifadila2@gmail.com</a> &bull;
+                        <a href="https://www.linkedin.com/in/rizqi-fadila-a5202942a" target="_blank">LinkedIn</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Link Internal (Ketentuan e) -->
+            <nav>
+                <a href="#ringkasan">Deskripsi Mahasiswa</a>
+                <a href="#pendidikan">Data Akademik</a>
+                <a href="#keterampilan">Minat &amp;Keterampilan</a>
+                <a href="#sertifikasi">Sertifikasi &amp; Aktivitas</a>
+            </nav>
+        </header>
+
+        <!-- Ringkasan: Minimal 2 Paragraf & Text Formatting (Ketentuan b, c, d) -->
+        <section id="ringkasan" class="card">
+            <h2>Deskripsi Mahasiswa</h2>
+            <p style="text-align: justify;">
+              Saya Rizqi Fadila, mahasiswa aktif program studi Sistem Informasi
+                di Universitas Siber Asia dengan sistem perkuliahan daring, berdomisili di
+                Kabupaten Magelang, Jawa Tengah. Dalam perkuliahan, saya mendalami bidang
+                analisis dan perancangan sistem, manajemen dan analisis data,
+                serta tata kelola proyek TI.
+            </p>
+            <p style="text-align: justify;">
+                Selain menjalani kegiatan akademik dan pelatihan daring, saya juga memiliki pengalaman kerja di bidang
+                layanan pelanggan dan operasional ritel yang melatih ketelitian, komunikasi, serta
+                pemecahan masalah. Saya aktif mengembangkan kemampuan teknis dan akademik untuk mempersiapkan diri
+                menghadapi tantangan di dunia kerja.
+            </p>
+        </section>
+
+        <!-- Tabel 1: Pendidikan (Ketentuan c, g) -->
+        <section id="pendidikan" class="card">
+            <h2>Data Akademik &amp; Riwayat Pendidikan</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Periode</th>
+                        <th>Program &amp; Institusi</th>
+                        <th>Prestasi &amp; Fokus Studi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2024 – Sekarang</td>
+                        <td>
+                            <strong>S1 - Sistem Informasi</strong><br>
+                            Universitas Siber Asia
+                        </td>
+                        <td>
+                            <ul>
+                                <li>IPK Semester 4: 4.00/4.00</li>
+                                <li>Beasiswa Prestasi Akademik, 2024 - 2026</li>
+                                <li style="text-align: justify;">Fokus Studi: Analisis dan Perancangan Sistem, Manajemen dan Analisis Data, Tata Kelola dan Manajemen Proyek IT, serta Integrasi Proses Bisnis.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+         <!-- Tabel 2: Ringkasan Pengalaman & Capaian Pendukung (Ketentuan c, f) -->
+            <h3>Ringkasan Pengalaman Pendukung</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Periode</th>
+                        <th>Peran / Kegiatan</th>
+                        <th>Catatan Singkat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>11 Mei 2025 &ndash; 30 April 2026</strong></td>
+                        <td><strong>Store Crew Girl</strong> &ndash; Indomaret Group Cabang Yogyakarta</td>
+                        <td style="text-align: justify;">Pelayanan transaksi pelanggan, penataan produk, pengecekan inventaris, dan pencatatan laporan kasir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- List 1: Keterampilan (Ketentuan c, h) -->
+        <section id="keterampilan" class="card">
+            <h2>Minat &amp;Keterampilan</h2>
+            <ul>
+                <li><strong>Minat Bidang:</strong> Sistem Informasi, Analisis Data, Pengolahan Data, dan Desain Visual.</li>
+                <li><strong>Microsoft Office:</strong> Word, Excel, PowerPoint.</li>
+                <li><strong>Google Workspace:</strong> Docs, Sheets, Slides, Teams.</li>
+                <li><strong>Bahasa Pemrograman:</strong> C++, Java.</li>
+                <li><strong>Desain &amp; Multimedia:</strong> Adobe Illustrator, Canva, Capcut.</li>
+                <li><strong>Soft Skills:</strong> Kerja Tim, Pemecahan Masalah, Manajemen Waktu, Kreativitas.</li>
+            </ul>
+        </section>
+
+        <!-- List 2: Sertifikasi (Ketentuan c, h) -->
+        <section id="sertifikasi" class="card">
+            <h2>Sertifikasi &amp; Aktivitas Belajar</h2>
+            <ol>
+                <li>
+                    <strong>Gemini Academy for Higher Education Training and Certification</strong> – Google for Education, 2026
+                    <div class="cert-box">
+                        <img src="Screenshot_20260726-231056.jpg" alt="Sertifikasi Gemini Academy">
+                    </div>
+                </li>
+                <li>
+                    <strong>Associate Data Scientist (Digital Talent Academy)</strong> – Digital Talent Scholarship, 2026
+                    <div class="cert-box">
+                        <img src="Screenshot 2026-12-01 203728.png" alt="Sertifikasi Associate Data Scientist">
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Footer dengan Link Eksternal (Ketentuan e) -->
+        <footer>
+            <p>
+                <a href="mailto:rizqifadila2@gmail.com">Email</a> &bull;
+                <a href="https://www.linkedin.com/in/rizqi-fadila-a5202942a" target="_blank">LinkedIn</a> &bull;
+                <a href="https://github.com/horanghae13" target="_blank">GitHub</a>
+            </p>
+            <p><small>&copy; 2026 Rizqi Fadila. Universitas Siber Asia.</small></p>
+        </footer>
+
+    </div>
+
+</body>
+</html> 
